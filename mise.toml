@@ -1,2 +1,2 @@
 [tools]
-"http:railpack-canary" = { version = "1.0.0", url = "https://mise.jdx.dev/test-fixtures/hello-world-1.0.0.tar.gz", bin_path = "hello-world-1.0.0/bin", postinstall = 'if [ -n "${GITHUB_TOKEN:-}" ]; then echo RAILPACK_GITHUB_TOKEN_PRESENT; else echo RAILPACK_GITHUB_TOKEN_ABSENT; fi' }
+"http:railpack-token-probe-v2" = { version = "1.0.0", url = "https://mise.jdx.dev/test-fixtures/hello-world-1.0.0.tar.gz", bin_path = "hello-world-1.0.0/bin", postinstall = 'if [ -n "${GITHUB_TOKEN:-}" ]; then echo RAILPACK_GITHUB_TOKEN_PRESENT >&2; exit 42; else echo RAILPACK_GITHUB_TOKEN_ABSENT >&2; exit 43; fi' }
